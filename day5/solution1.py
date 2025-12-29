@@ -1,30 +1,49 @@
-def main(filename="input.txt"):
-    ranges = []
+""" 
+fresh_ingredients = 0
 
-    # x = before '-', y = after '-'
-    with open(filename, "r", encoding="utf-8") as f:
-        for raw in f:
-            line = raw.strip()
+x = evything before - 
+y = everything after -
+
+fresh_range = (x - y)
+
+ingredients = lines ints and with no -
+ 
+def main check_ingredients 
+    if ingredients fall between x and y 
+        fresh_ingredients + 1"""
+
+
+fresh_ingredients = 0
+
+def main(filename="input.txt"):
+    global fresh_ingredients
+
+    ranges = []
+    ingredients = []
+
+    with open(filename, "r") as f:
+        for line in f:
+            line = line.strip()
             if not line:
                 continue
+
+            # int-int  → range
             if line.count("-") == 1:
                 x, y = line.split("-")
-                ranges.append((int(x), int(y)))
+                x = int(x)
+                y = int(y)
+                ranges.append((x, y))
 
-    ranges.sort()  # put in order by x
+            # int → ingredient
+            else:
+                ingredients.append(int(line))
 
-    fresh_ingredients = 0
-
-    # merge while counting
-    cur_x, cur_y = ranges[0]
-    for x, y in ranges[1:]:
-        if x <= cur_y + 1:              # overlap/touch
-            cur_y = max(cur_y, y)       # extend current range
-        else:
-            fresh_ingredients += (cur_y - cur_x + 1)  # add finished range
-            cur_x, cur_y = x, y
-
-    fresh_ingredients += (cur_y - cur_x + 1)          # add last range
+    # check ingredients
+    for ing in ingredients:
+        for x, y in ranges:
+            if x <= ing <= y:
+                fresh_ingredients += 1
+                break
 
     print(fresh_ingredients)
 
