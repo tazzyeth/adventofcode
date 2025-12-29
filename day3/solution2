@@ -1,0 +1,39 @@
+def bankchecker_k(bank: str, k: int) -> int:
+    s = bank.strip()
+    out = []
+    start = 0
+
+    while len(out) < k:
+        # we must pick the next digit from s[start : limit]
+        # so that there are enough digits left after it
+        limit = len(s) - (k - len(out))  # last index we can choose from is limit
+        best_digit = -1
+        best_pos = -1
+
+        for i in range(start, limit + 1):
+            d = int(s[i])
+            if d > best_digit:
+                best_digit = d
+                best_pos = i
+                if best_digit == 9:   # can't beat 9, stop early
+                    break
+
+        out.append(str(best_digit))
+        start = best_pos + 1
+
+    return int("".join(out))
+
+
+def main():
+    total = 0
+    with open("puzzleinput.txt", "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            total += bankchecker_k(line, 12)
+
+    print(total)
+
+if __name__ == "__main__":
+    main()
